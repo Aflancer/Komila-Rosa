@@ -1,0 +1,15 @@
+body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#240717,transparent 52%),#050307;color:#ffdee7}
+canvas{display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#intro{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#270a18 0%,#0c0409 46%,#030203 85%);transition:opacity 1s;text-align:center}
+#intro div{animation:rise 1.3s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+#intro svg{width:clamp(62px,13vh,112px);color:#ef96aa}
+p{font:italic clamp(46px,10vw,86px)/1.2 Georgia,serif;margin:2vh 0 12px;letter-spacing:-.04em}
+small{font:italic clamp(17px,3vw,22px) Georgia,serif;letter-spacing:.04em;color:#e5bac6}
+button{display:flex;align-items:center;justify-content:center;gap:10px;margin:7vh auto 0;min-width:148px;padding:13px 25px;border:1px solid #d9879c99;background:#43172666;color:#ffe7ee;cursor:pointer;border-radius:40px;font:19px Georgia,serif;letter-spacing:.05em;transition:background .3s}
+button:hover,button:focus-visible{background:#772e48}
+button span{color:#ff9bb6;font-size:22px}
+body.open #intro{opacity:0;pointer-events:none}
+h1{position:fixed;bottom:10%;text-align:center;color:#ffd8e2;font:italic clamp(20px,min(6vw,3.5vh),38px) Georgia,serif;letter-spacing:.025em;width:100%;margin:0;text-shadow:0 0 22px #ff75a288;pointer-events:none;opacity:0}
+output{position:fixed;bottom:2%;width:100%;text-align:center;font:13px system-ui;color:#ffccdb;pointer-events:none}
