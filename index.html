@@ -18,10 +18,18 @@
     </svg>
     <p>For Komila.</p>
     <small>Some flowers never fade.</small>
-    <button id="open" disabled><span aria-hidden="true">♡</span> Open</button>
+    <button id="open" disabled><span aria-hidden="true">♡</span> Yuklanmoqda…</button>
   </div>
 </section>
 <output role="status"></output>
-<script type="module" src="./src/main.js"></script>
+<script>
+setTimeout(function(){
+  var button=document.getElementById('open')
+  if(button && button.disabled && !document.body.classList.contains('open')){
+    document.querySelector('output').textContent='Sahifa yuklanmadi. Havolani Chrome brauzerida oching.'
+  }
+},12000)
+</script>
+<script type="module"  src="./src/main.js"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import {mobileRenderer} from './mobile.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {CONFIG} from './config.js'
@@ -9,7 +10,17 @@ import {music} from './music.js'
 
 const camera=new T.PerspectiveCamera(38,1,.1,100)
 const scene=new T.Scene()
-const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:true})
+function createRenderer(){
+  const canvas=document.querySelector('canvas')
+  try {
+    const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
+    if(context) return new T.WebGLRenderer({canvas,context,alpha:true,antialias:true})
+  } catch(e){console.warn(e)}
+  const fallback=canvas.cloneNode(false)
+  canvas.replaceWith(fallback)
+  return mobileRenderer(fallback)
+}
+const renderer=createRenderer()
 const controls=new OrbitControls(camera,renderer.domElement)
 controls.enableDamping=true
 controls.enablePan=false
@@ -35,7 +46,7 @@ const neck=new T.Group()
 neck.position.y=-.77
 neck.rotation.x=.29
 neck.add(head)
-flower.add(neck,stem)
+flower.add(stem,neck)
 scene.add(flower)
 
 const dust=lettering(add=>{
@@ -49,6 +60,7 @@ const title=document.querySelector('h1')
 title.textContent=CONFIG.message
 const open=document.querySelector('#open')
 open.disabled=false
+open.lastChild.textContent=' Open'
 open.addEventListener('click',()=>{
   open.disabled=true
   const track=music()
